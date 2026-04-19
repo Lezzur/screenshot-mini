@@ -1,0 +1,55 @@
+{
+  "outputDir": "./screenshots",
+  "projects": [
+    {
+      "name": "protoculture",
+      "shots": [
+        { "url": "http://localhost:3000", "file": "macross-chat-room", "mode": "desktop" },
+        { "url": "http://localhost:3000", "file": "macross-mobile", "mode": "mobile" }
+      ]
+    },
+    {
+      "name": "numera",
+      "shots": [
+        { "url": "http://localhost:3000", "file": "numera-landing", "mode": "desktop" },
+        { "url": "http://localhost:3001", "file": "numera-toolbox-workdesk", "mode": "desktop" },
+        { "url": "http://localhost:3001", "file": "numera-toolbox-mobile", "mode": "mobile" }
+      ]
+    },
+    {
+      "name": "nexus",
+      "shots": [
+        { "url": "http://localhost:3000", "file": "nexus-dashboard", "mode": "desktop" },
+        { "url": "http://localhost:3000", "file": "nexus-mobile", "mode": "mobile" }
+      ]
+    },
+    {
+      "name": "gonogo",
+      "shots": [
+        { "url": "http://localhost:5173", "file": "gonogo-home", "mode": "desktop" },
+        { "url": "http://localhost:5173", "file": "gonogo-mobile", "mode": "mobile" }
+      ]
+    },
+    {
+      "name": "nodeadfish",
+      "shots": [
+        { "url": "http://localhost:3000", "file": "nodeadfish-wizard", "mode": "desktop" },
+        { "url": "http://localhost:3000", "file": "nodeadfish-mobile", "mode": "mobile" }
+      ]
+    },
+    {
+      "name": "vaital",
+      "shots": [
+        { "url": "http://localhost:3000", "file": "vaital-dashboard", "mode": "desktop" },
+        { "url": "http://localhost:3000", "file": "vaital-mobile", "mode": "mobile" }
+      ]
+    },
+    {
+      "name": "asbuilt",
+      "shots": [
+        { "url": "http://localhost:3000", "file": "asbuilt-dashboard", "mode": "desktop" },
+        { "url": "http://localhost:3000", "file": "asbuilt-mobile", "mode": "mobile" }
+      ]
+    }
+  ]
+}

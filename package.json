@@ -1,0 +1,13 @@
+{
+  "name": "screenshot-mini",
+  "version": "1.0.0",
+  "description": "Lightweight screenshot tool for portfolio case study cards",
+  "type": "module",
+  "scripts": {
+    "snap": "node snap.mjs",
+    "batch": "node snap-batch.mjs"
+  },
+  "dependencies": {
+    "playwright": "^1.59.1"
+  }
+}
