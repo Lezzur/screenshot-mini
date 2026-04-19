@@ -32,6 +32,7 @@ const PRESETS = {
   mobile:  { width: 390,  height: 844,  scale: 2 },
 };
 
+const AUTH_STATE_FILE = resolve(process.cwd(), '.snap-auth.json');
 const configPath = process.argv[2] || resolve(process.cwd(), 'snap-config.json');
 
 if (!existsSync(configPath)) {
@@ -43,6 +44,12 @@ if (!existsSync(configPath)) {
 const config = JSON.parse(readFileSync(configPath, 'utf-8'));
 const outputDir = resolve(process.cwd(), config.outputDir || './screenshots');
 if (!existsSync(outputDir)) mkdirSync(outputDir, { recursive: true });
+
+const useAuth = config.auth === true && existsSync(AUTH_STATE_FILE);
+if (config.auth && !existsSync(AUTH_STATE_FILE)) {
+  console.log('  ⚠ Config has "auth": true but no .snap-auth.json found.');
+  console.log('  Run: node snap.mjs --login <url>  to save auth state.\n');
+}
 
 const browser = await chromium.launch({ headless: true });
 let total = 0;
@@ -66,6 +73,7 @@ for (const project of config.projects) {
       viewport: { width: preset.width, height: preset.height },
       deviceScaleFactor: preset.scale,
       colorScheme: shot.dark ? 'dark' : 'light',
+      ...(useAuth ? { storageState: AUTH_STATE_FILE } : {}),
       ...(mode === 'mobile' ? {
         isMobile: true,
         hasTouch: true,
@@ -105,6 +113,17 @@ for (const project of config.projects) {
     }
     if (shot.scrollTo) {
       try { await page.locator(shot.scrollTo).scrollIntoViewIfNeeded(); } catch {}
+    }
+    // Multi-step actions: [{"click":"sel"}, {"wait":1000}, {"scroll":"sel"}, {"type":["sel","text"]}]
+    if (shot.actions) {
+      for (const action of shot.actions) {
+        try {
+          if (action.click) await page.click(action.click, { timeout: action.timeout || 5000 });
+          else if (action.wait) await page.waitForTimeout(action.wait);
+          else if (action.scroll) await page.locator(action.scroll).scrollIntoViewIfNeeded();
+          else if (action.type) await page.fill(action.type[0], action.type[1]);
+        } catch {}
+      }
     }
 
     await page.waitForTimeout(delay);
